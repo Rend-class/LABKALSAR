@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>LABORATORIUM KALIBRASI SARANA PKT | Link Hub</title>
+<meta name="description" content="DASHBOARD LABORATORIUM KALIBRASI SARANA PKT">
+<link rel="icon" type="image/png" href="https://ugc.production.linktr.ee/8c3b8166-f004-4fcc-9ce4-5a5f3255db1c_SI-Illustration-Base-Units-and-Constants-Colour-Full.png?io=true&amp;size=avatar-v3_0">
+<style>
+  :root{
+    --bg: #fdf1f1;
+    --card: #ffffff;
+    --card-border: rgba(0,0,0,0.08);
+    --text: #141414;
+    --text-muted: rgba(0,0,0,0.55);
+  }
+
+  *{ box-sizing: border-box; }
+
+  html,body{
+    margin:0;
+    padding:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Inter","Link Sans Product",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  }
+
+  /* soft blurred glow behind everything, sampled from the avatar */
+  .bg-glow{
+    position:fixed;
+    inset:-10vh -10vw;
+    background-image:url("https://ugc.production.linktr.ee/8c3b8166-f004-4fcc-9ce4-5a5f3255db1c_SI-Illustration-Base-Units-and-Constants-Colour-Full.png?io=true&size=avatar-v1_0");
+    background-size:cover;
+    background-position:center;
+    filter:blur(60px);
+    opacity:0.25;
+    z-index:-2;
+  }
+  .bg-noise{
+    position:fixed;
+    inset:0;
+    opacity:0.04;
+    mix-blend-mode:overlay;
+    z-index:-1;
+    background-image:url("data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PScwIDAgNTEyIDUxMicgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJz4KICA8ZmlsdGVyIGlkPSdub2lzZUZpbHRlcic+CiAgICA8ZmVUdXJidWxlbmNlIAogICAgICB0eXBlPSdmcmFjdGFsTm9pc2UnIAogICAgICBiYXNlRnJlcXVlbmN5PScwLjcnCiAgICAgIG51bU9jdGF2ZXM9JzMnIAogICAgICBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+CiAgICA8ZmVDb2xvck1hdHJpeCBpbj0idHVyYnVsZW5jZSIgdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMCIvPgoKICAgIDxmZUNvbXBvbmVudFRyYW5zZmVyPgogICAgICA8ZmVGdW5jUiB0eXBlPSJkaXNjcmV0ZSIgdGFibGVWYWx1ZXM9IjAgMSIgLz4KICAgICAgPGZlRnVuY0cgdHlwZT0iZGlzY3JldGUiIHRhYmxlVmFsdWVzPSIwIDEiIC8+CiAgICAgIDxmZUZ1bmNCIHR5cGU9ImRpc2NyZXRlIiB0YWJsZVZhbHVlcz0iMCAxIiAvPgogICAgPC9mZUNvbXBvbmVudFRyYW5zZmVyPgogIDwvZmlsdGVyPgogIAogIDxyZWN0IHdpZHRoPScxMDAlJyBoZWlnaHQ9JzEwMCUnIGZpbHRlcj0ndXJsKCNub2lzZUZpbHRlciknLz4KPC9zdmc+");
+    background-size:512px 512px;
+  }
+
+  .page{
+    max-width:640px;
+    margin:0 auto;
+    padding:56px 20px 80px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .avatar{
+    width:96px;
+    height:96px;
+    border-radius:50%;
+    object-fit:cover;
+    box-shadow:0 0 0 1px rgba(0,0,0,0.06);
+    margin-bottom:16px;
+  }
+
+  h1{
+    font-size:1.5rem;
+    line-height:1.2;
+    font-weight:600;
+    text-align:center;
+    margin:0 0 8px;
+  }
+
+  .desc{
+    text-align:center;
+    font-size:0.95rem;
+    font-weight:600;
+    letter-spacing:0.02em;
+    color:var(--text-muted);
+    margin:0 0 32px;
+    max-width:480px;
+  }
+
+  .links{
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+
+  .section-heading{
+    text-align:center;
+    font-weight:700;
+    font-size:1rem;
+    line-height:1.4;
+    color:var(--text);
+    margin:20px 0 4px;
+  }
+
+  .links > .section-heading:first-child{
+    margin-top:0;
+  }
+
+  .link-card{
+    display:block;
+    width:100%;
+    padding:16px 20px;
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-radius:8px;
+    box-shadow:0 1px 3px rgba(0,0,0,0.06);
+    color:var(--text);
+    text-decoration:none;
+    font-size:0.95rem;
+    font-weight:500;
+    text-align:center;
+    transition:transform 0.12s ease, box-shadow 0.12s ease;
+  }
+
+  .link-card:hover{
+    transform:translateY(-2px);
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+  }
+
+  .link-card:active{
+    transform:translateY(0);
+  }
+
+  footer{
+    margin-top:40px;
+    font-size:0.75rem;
+    color:var(--text-muted);
+    text-align:center;
+  }
+
+  footer a{
+    color:inherit;
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-glow" aria-hidden="true"></div>
+<div class="bg-noise" aria-hidden="true"></div>
+
+<div class="page">
+  <img class="avatar" src="https://upload.wikimedia.org/wikipedia/commons/3/3c/SI_Illustration_Base_Units_and_Constants_Colour_Full.svg?utm_source=id.wikibooks.org&utm_campaign=index&utm_content=original">
+  <h1>LABORATORIUM KALIBRASI SARANA PKT</h1>
+  <p class="desc">DASHBOARD LABORATORIUM KALIBRASI SARANA PKT</p>
+
+  <nav class="links" id="links">
+    <!-- Links injected below -->
+  </nav>
+
+  <footer>LABORATORIUM KALIBRASI SARANA PKT</footer>
+</div>
+
+<script>
+// heading: null means "no section heading" (top standalone link before the first group)
+const links = [
+  { heading: null, title: "script.google.com", url: "https://script.google.com/macros/s/AKfycbzBmE781q3UDnJCYB_Gji3qpmyWgACVEXLO1MC9ShvAzvWLF4hJdOX4B9gfRQkE-ZVAzA/exec" },
+
+  { heading: "KALSAR", title: "NOTULEN MEETING LAB 2026", url: "https://docs.google.com/spreadsheets/d/19j1td8hG1hbj63VOJbpO7ySGSFS3QR-2/edit?gid=1162862060#gid=1162862060" },
+  { heading: "KALSAR", title: "Meeting Pagi dan Safety Talk", url: "https://docs.google.com/spreadsheets/d/1PamtwOMn4g5GDogCQ2_qHnnVzHUbfMW5MOV1Kn-Pz3I/edit?usp=share_link" },
+  { heading: "KALSAR", title: "Dokumen Perawatan File.Pupukkaltim", url: "https://file.pupukkaltim.com/index.php/f/1166309" },
+  { heading: "KALSAR", title: "Laporan Bulanan Lab KIS", url: "https://docs.google.com/spreadsheets/d/15GLRXFWFx2J1oqo01Li55qKuryZgpN7l9yF_TEfB6G8/edit?gid=193573548#gid=193573548" },
+  { heading: "KALSAR", title: "Meeting Pabrik 3", url: "https://docs.google.com/spreadsheets/d/1dT4_OLEZVnzvLaMhpbSrSEBF6CE4BhhH/edit#gid=1022861467" },
+  { heading: "KALSAR", title: "LOGSHEET SUHU KELEMBAPAN RUANGAN KALIBRASI (PRINT)", url: "https://docs.google.com/spreadsheets/d/14EblxZkvsZu3NRntk_RB63Si2TzGgY4_41ki7VUAIu4/edit?gid=0#gid=0" },
+  { heading: "KALSAR", title: "TEST PERSONALITY DISC", url: "https://psycho.cahyadsn.com/disc_id" },
+  { heading: "KALSAR", title: "TEST PERSONALITY", url: "https://www.16personalities.com/id" },
+  { heading: "KALSAR", title: "KATEGORI INSTRUMENT LAB", url: "https://docs.google.com/spreadsheets/d/1nqSEy40lgDSdCC6HrIu529dX8BoefhFT1zjfdd56c4Q/edit?usp=sharing" },
+
+  { heading: "LABORATORIUM KALIBRASI", title: "Master Program Kerja Kalibrasi 2026", url: "https://docs.google.com/spreadsheets/d/1wO2q9Oo4PW_1KeJv57gNFNzKegm3Ef8Ucqcknlt5BUA/edit?usp=sharing" },
+  { heading: "LABORATORIUM KALIBRASI", title: "Notulen Diskusi Lab Kalibrasi", url: "https://docs.google.com/spreadsheets/d/1JsqronWLqpgbpx-z96dDH6tcouvrbuwDC-Ep4yYPW4U/edit?gid=0#gid=0" },
+  { heading: "LABORATORIUM KALIBRASI", title: "Form Input Logsheet Penggunaan Kalibrator", url: "https://forms.gle/b4ore5H4PVqucEuY9" },
+  { heading: "LABORATORIUM KALIBRASI", title: "Form Input Menutup Logsheet Penggunaan Kalibrator", url: "https://forms.gle/hLpUhSXZW4FJrW4z7" },
+  { heading: "LABORATORIUM KALIBRASI", title: "Logbook Penggunaan Kalibrator", url: "https://docs.google.com/spreadsheets/d/1WUwkXaktoef8dGKqN8gJ1qXbRFcxcOVpSA4R25RcZT0/edit?resourcekey=&gid=1470531086#gid=1470531086" },
+  { heading: "LABORATORIUM KALIBRASI", title: "Program Kalibrasi Eksternal-Internal-UBLK-Cek Antara 2024", url: "https://docs.google.com/spreadsheets/d/1FHrZ6ILj-cEyibyGpK4iGc68hmCBktRRPxyy3EoBLwM/edit?usp=sharing" },
+  { heading: "LABORATORIUM KALIBRASI", title: "LOGSHEET PERSONIL IN OUT RUANGAN", url: "https://docs.google.com/spreadsheets/d/1aIhvl355R5D2JyQzQS_e1MsD9jUfbGonv0nx8-wgfs0/edit?gid=0#gid=0" },
+  { heading: "LABORATORIUM KALIBRASI", title: "SUHU & HUMIDITY RUANG LAB KALIBRASI & INVENTORY - MODE KALIBRASI", url: "https://docs.google.com/spreadsheets/d/1wCZwf0I9apTAmr9uXn9EuFsFXGbhnEh-ZrmvS-ZjX0Q/edit?gid=2144602133#gid=2144602133" },
+
+  { heading: "WEB SARANA", title: "LAPORAN SARANA", url: "https://script.google.com/macros/s/AKfycbzT6MBpK4Ria2uDqVkUwUnaXN-yfdEQZGbBwf8u-AA/exec" },
+  { heading: "WEB SARANA", title: "WEB INPUT STOCK GUDANG", url: "https://script.google.com/macros/s/AKfycbwTbSbLnocpTftwGAkkuEzy1pR2JkG400CRtUCP3I4/exec?page=stock" },
+  { heading: "WEB SARANA", title: "MAP GUDANG GLASSWARE KALSAR", url: "https://script.google.com/macros/s/AKfycbwTbSbLnocpTftwGAkkuEzy1pR2JkG400CRtUCP3I4/exec?page=map" },
+  { heading: "WEB SARANA", title: "MAP RACK - GUDANG GLASSWARE", url: "https://script.google.com/macros/s/AKfycbwTbSbLnocpTftwGAkkuEzy1pR2JkG400CRtUCP3I4/exec?page=maps2" },
+
+  { heading: "LABORATORIUM SARANA", title: "Daftar Peralatan Laboratorium PKT 2026", url: "https://docs.google.com/spreadsheets/d/1ySmyWRHc5qtg5rjbAgeWwWJE6RwDQ9GUGRXpklwXewQ/edit?usp=sharing" },
+  { heading: "LABORATORIUM SARANA", title: "Laporan Kegiatan Sarana 2026", url: "https://docs.google.com/spreadsheets/d/1TXFOqfy33n5Hv_swuT_-C-burBE-yq-P_4rMFPHY7lU/edit?gid=1315018488#gid=1315018488" },
+  { heading: "LABORATORIUM SARANA", title: "Jor Eksternal (DOF-SIMALA-LaPrima-SAP)", url: "https://docs.google.com/spreadsheets/d/1TXFOqfy33n5Hv_swuT_-C-burBE-yq-P_4rMFPHY7lU/edit?gid=1697408373#gid=1697408373" },
+  { heading: "LABORATORIUM SARANA", title: "Program Preventive Maintenance Peralatan Laboratorium", url: "https://docs.google.com/spreadsheets/d/1TXFOqfy33n5Hv_swuT_-C-burBE-yq-P_4rMFPHY7lU/edit?gid=467158213#gid=467158213" },
+  { heading: "LABORATORIUM SARANA", title: "LOGSHEET ALAT LABORATOROIUM", url: "https://docs.google.com/spreadsheets/d/1n8tFEG2R_ybsp43F-z58-zvDA9D_r3lolQr1KwfaIdU/edit?hl=id&gid=1109166996#gid=1109166996" },
+  { heading: "LABORATORIUM SARANA", title: "Stock Taking Sarana 2026", url: "https://docs.google.com/spreadsheets/d/1kgAxAH1F0VDyzZ__sTFRVFJHN5Ejq-3C_Nl9DF8elnQ/edit?gid=943369771#gid=943369771" },
+  { heading: "LABORATORIUM SARANA", title: "Inventory Item", url: "https://docs.google.com/spreadsheets/d/1jtY2jNqmx5QlTgHX9QcYB9y-U1Jm8JRM6zXXA3srdD4/edit?gid=0#gid=0" },
+  { heading: "LABORATORIUM SARANA", title: "List Monitoring SIMONA MR - Inventory", url: "https://docs.google.com/spreadsheets/d/1vi098ohcXSnxCUs1tlyQgNKGSt8l7Tzsk7ANt2mvTPo/edit?gid=566670850#gid=566670850" },
+  { heading: "LABORATORIUM SARANA", title: "DATABASE HISTORY - INPUT LINK PERAWATAN", url: "https://docs.google.com/spreadsheets/d/1n8tFEG2R_ybsp43F-z58-zvDA9D_r3lolQr1KwfaIdU/edit?hl=id&gid=1109166996#gid=1109166996" },
+  { heading: "LABORATORIUM SARANA", title: "Pengajuan Scrap Barang/ Aset Laboratorium", url: "https://docs.google.com/spreadsheets/d/1P_2yo8mRyJfNKu12IW-Nla7ob56aU6N2zTVahwDlTsk/edit?usp=sharing" },
+  { heading: "LABORATORIUM SARANA", title: "LOGGER SUHU & HUMIDITY RUANG LAB", url: "https://docs.google.com/spreadsheets/d/1wCZwf0I9apTAmr9uXn9EuFsFXGbhnEh-ZrmvS-ZjX0Q/edit?gid=2144602133#gid=2144602133" },
+  { heading: "LABORATORIUM SARANA", title: "List Monitoring Pesanan sparepart Inventory", url: "https://docs.google.com/spreadsheets/d/1vi098ohcXSnxCUs1tlyQgNKGSt8l7Tzsk7ANt2mvTPo/edit?gid=929015110#gid=929015110" },
+  { heading: "LABORATORIUM SARANA", title: "History Perawatan Alat Laboratorium", url: "https://docs.google.com/spreadsheets/d/1ukNF8q-2QTfQUg7hpFDK1mlX_BEc-K6OcZJjDbtkpd0/edit?gid=0#gid=0" },
+  { heading: "LABORATORIUM SARANA", title: "Worksheet Perawatan 2026", url: "https://docs.google.com/spreadsheets/d/1u4axMuBAmKQ6Kr0SooiTRutq7rhRPc3dpm3r6WBuwiI/edit?usp=sharing" },
+  { heading: "LABORATORIUM SARANA", title: "LOGSHEET PENGGUNAAN ALAT LABORATORIUM (USER)", url: "https://docs.google.com/spreadsheets/d/10nSoiMh-bp9AJNY8DU8_ECtSDxie_JQECQWeXj0YoDk/edit?usp=sharing" },
+  { heading: "LABORATORIUM SARANA", title: "Pesan Sparepart", url: "https://docs.google.com/spreadsheets/d/1znrQeepZIIjfwdZwNSBArTVqhss49W3oX29rabcQnrM/edit#gid=1325688812" },
+  { heading: "LABORATORIUM SARANA", title: "Data PC & Laptop Laboratorium", url: "https://docs.google.com/spreadsheets/d/10HKFeDtZVnxGXRqjU_WxbAGVe8qhkUu77kMGvCfn_nI/edit?gid=0#gid=0" }
+];
+
+const container = document.getElementById("links");
+let lastHeading = undefined; // undefined so the first real heading always renders
+links.forEach(link => {
+  if (link.heading !== lastHeading) {
+    if (link.heading !== null) {
+      const h = document.createElement("h3");
+      h.className = "section-heading";
+      h.textContent = link.heading;
+      container.appendChild(h);
+    }
+    lastHeading = link.heading;
+  }
+  const a = document.createElement("a");
+  a.className = "link-card";
+  a.href = link.url;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  a.textContent = link.title;
+  container.appendChild(a);
+});
+</script>
+
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>LAB KALSAR 2026 | Link Hub</title>
+<title>LAB KALSAR | Link Hub</title>
 <meta name="description" content="DASHBOARD LABORATORIUM KALIBRASI SARANA PKT">
 <link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/commons/3/3c/SI_Illustration_Base_Units_and_Constants_Colour_Full.svg?utm_source=id.wikibooks.org&utm_campaign=index&utm_content=original">
 <style>
@@ -48,7 +48,7 @@
   }
 
   .page{
-    max-width:640px;
+    max-width:760px;
     margin:0 auto;
     padding:56px 20px 80px;
     display:flex;
@@ -57,75 +57,50 @@
   }
 
   .avatar{
-    width:96px;
-    height:96px;
+    width:120px;
+    height:120px;
     border-radius:50%;
     object-fit:cover;
     box-shadow:0 0 0 1px rgba(0,0,0,0.06);
-    margin-bottom:16px;
+    margin-bottom:20px;
   }
 
   h1{
-    font-size:1.5rem;
+    font-size:2rem;
     line-height:1.2;
     font-weight:600;
     text-align:center;
-    margin:0 0 8px;
+    margin:0 0 10px;
   }
 
   .desc{
     text-align:center;
-    font-size:0.95rem;
+    font-size:1.1rem;
     font-weight:600;
     letter-spacing:0.02em;
     color:var(--text-muted);
-    margin:0 0 32px;
-    max-width:480px;
+    margin:0 0 36px;
+    max-width:560px;
   }
 
   .links{
     width:100%;
     display:flex;
     flex-direction:column;
-    gap:12px;
-  }
-
-  .section-heading{
-    text-align:center;
-    font-weight:700;
-    font-size:1rem;
-    line-height:1.4;
-    color:var(--text);
-    margin:0 0 12px;
-  }
-
-  .section-box{
-    width:100%;
-    background:var(--section-box);
-    border:1px solid var(--card-border);
-    border-radius:14px;
-    padding:20px;
-    display:flex;
-    flex-direction:column;
-    gap:12px;
-    margin-top:20px;
-  }
-
-  .links > .section-box:first-child{
-    margin-top:0;
+    gap:14px;
   }
 
   .link-card{
     display:block;
     width:100%;
-    padding:16px 20px;
+    padding:18px 22px;
     background:var(--card);
     border:1px solid var(--card-border);
     border-radius:8px;
     box-shadow:0 1px 3px rgba(0,0,0,0.06);
     color:var(--text);
     text-decoration:none;
-    font-size:0.95rem;
+    font-size:1.05rem;
     font-weight:500;
     text-align:center;
     transition:transform 0.12s ease, box-shadow 0.12s ease;
@@ -138,6 +113,86 @@
 
   .link-card:active{
     transform:translateY(0);
+  }
+
+  /* --- Accordion sections (full-width rows, expand downward on hover) --- */
+  .accordion-item{
+    width:100%;
+    border-radius:16px;
+    overflow:hidden;
+    background:var(--section-box);
+    box-shadow:0 1px 2px rgba(0,0,0,0.04);
+    transition:box-shadow 0.2s ease;
+  }
+
+  .accordion-item.open{
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+  }
+
+  .accordion-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    width:100%;
+    padding:18px 22px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    font:inherit;
+    text-align:left;
+    font-weight:700;
+    font-size:1.15rem;
+    color:var(--text);
+    -webkit-tap-highlight-color:transparent;
+  }
+
+  .accordion-count{
+    font-weight:500;
+    font-size:0.9rem;
+    color:var(--text-muted);
+    margin-right:auto;
+    margin-left:10px;
+  }
+
+  .accordion-chevron{
+    flex-shrink:0;
+    width:20px;
+    height:20px;
+    transition:transform 0.25s ease;
+  }
+
+  .accordion-item.open .accordion-chevron{
+    transform:rotate(180deg);
+  }
+
+  .accordion-content{
+    display:grid;
+    grid-template-rows:0fr;
+    transition:grid-template-rows 0.3s ease;
+  }
+
+  .accordion-item.open .accordion-content{
+    grid-template-rows:1fr;
+  }
+
+  .accordion-content-inner{
+    min-height:0;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    padding:0 22px;
+  }
+
+  .accordion-item.open .accordion-content-inner{
+    padding:0 22px 20px;
+  }
+
+  .accordion-content .link-card{
+    background:var(--card);
+    padding:14px 16px;
+    font-size:1rem;
   }
 
   footer{
@@ -218,32 +273,79 @@ const links = [
 ];
 
 const container = document.getElementById("links");
-let currentBox = container; // ungrouped links go straight into the container
-let lastHeading = undefined;
+
+// group consecutive links by heading, preserving order
+const groups = [];
 links.forEach(link => {
-  if (link.heading !== lastHeading) {
-    if (link.heading !== null) {
-      const box = document.createElement("div");
-      box.className = "section-box";
-      const h = document.createElement("h3");
-      h.className = "section-heading";
-      h.textContent = link.heading;
-      box.appendChild(h);
-      container.appendChild(box);
-      currentBox = box;
-    } else {
-      currentBox = container;
-    }
-    lastHeading = link.heading;
+  const last = groups[groups.length - 1];
+  if (last && last.heading === link.heading) {
+    last.items.push(link);
+  } else {
+    groups.push({ heading: link.heading, items: [link] });
   }
+});
+
+const chevronSVG = `<svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+groups.forEach(group => {
+  if (group.heading === null) {
+    // ungrouped links render as plain cards
+    group.items.forEach(link => container.appendChild(makeLinkCard(link)));
+    return;
+  }
+
+  const item = document.createElement("div");
+  item.className = "accordion-item";
+
+  const header = document.createElement("button");
+  header.type = "button";
+  header.className = "accordion-header";
+  header.innerHTML = `<span>${group.heading}</span><span class="accordion-count">${group.items.length} link${group.items.length > 1 ? "s" : ""}</span>${chevronSVG}`;
+
+  // click toggles a "pinned" open state (works for touch / tap)
+  let pinned = false;
+  let hoverTimer = null;
+
+  header.addEventListener("click", () => {
+    pinned = !pinned;
+    item.classList.toggle("open", pinned);
+    clearTimeout(hoverTimer);
+  });
+
+  // hover expands after a 2s delay, and collapses immediately on leave
+  // (unless the item was pinned open by a click)
+  item.addEventListener("mouseenter", () => {
+    if (pinned) return;
+    clearTimeout(hoverTimer);
+    hoverTimer = setTimeout(() => item.classList.add("open"), 1000);
+  });
+
+  item.addEventListener("mouseleave", () => {
+    clearTimeout(hoverTimer);
+    if (!pinned) item.classList.remove("open");
+  });
+
+  const content = document.createElement("div");
+  content.className = "accordion-content";
+  const inner = document.createElement("div");
+  inner.className = "accordion-content-inner";
+  group.items.forEach(link => inner.appendChild(makeLinkCard(link)));
+  content.appendChild(inner);
+
+  item.appendChild(header);
+  item.appendChild(content);
+  container.appendChild(item);
+});
+
+function makeLinkCard(link){
   const a = document.createElement("a");
   a.className = "link-card";
   a.href = link.url;
   a.target = "_blank";
   a.rel = "noopener noreferrer";
   a.textContent = link.title;
-  currentBox.appendChild(a);
-});
+  return a;
+}
 </script>
 
 </body>

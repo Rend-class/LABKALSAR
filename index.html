@@ -317,7 +317,7 @@ groups.forEach(group => {
   item.addEventListener("mouseenter", () => {
     if (pinned) return;
     clearTimeout(hoverTimer);
-    hoverTimer = setTimeout(() => item.classList.add("open"), 1000);
+    hoverTimer = setTimeout(() => item.classList.add("open"), 500);
   });
 
   item.addEventListener("mouseleave", () => {

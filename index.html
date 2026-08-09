@@ -300,7 +300,7 @@ groups.forEach(group => {
   const header = document.createElement("button");
   header.type = "button";
   header.className = "accordion-header";
-  header.innerHTML = `<span>${group.heading}</span><span class="accordion-count">${group.items.length} link${group.items.length > 1 ? "s" : ""}</span>${chevronSVG}`;
+  header.innerHTML = `<span>${group.heading}</span><span class="accordion-count"></span>${chevronSVG}`;
 
   // click toggles a "pinned" open state (works for touch / tap)
   let pinned = false;

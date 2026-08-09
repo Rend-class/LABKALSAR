@@ -3,16 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>LABORATORIUM KALIBRASI SARANA PKT | Link Hub</title>
+<title>LAB KALSAR | Link Hub</title>
 <meta name="description" content="DASHBOARD LABORATORIUM KALIBRASI SARANA PKT">
-<link rel="icon" type="image/png" href="https://ugc.production.linktr.ee/8c3b8166-f004-4fcc-9ce4-5a5f3255db1c_SI-Illustration-Base-Units-and-Constants-Colour-Full.png?io=true&amp;size=avatar-v3_0">
+<link rel="icon" type="image/png" href="https://ugc.production.linktr.ee/8c3b8166-f004-4fcc-9ce4-5a5f3255db1c_SI-Illustration-Base-Units-and-Constants-Colour-Full.png">
 <style>
   :root{
-    --bg: #fdf1f1;
+    --bg: #f2f0ef;
     --card: #ffffff;
     --card-border: rgba(0,0,0,0.08);
     --text: #141414;
     --text-muted: rgba(0,0,0,0.55);
+    --section-box: #fbdede;
   }
 
   *{ box-sizing: border-box; }
@@ -95,10 +96,22 @@
     font-size:1rem;
     line-height:1.4;
     color:var(--text);
-    margin:20px 0 4px;
+    margin:0 0 12px;
   }
 
-  .links > .section-heading:first-child{
+  .section-box{
+    width:100%;
+    background:var(--section-box);
+    border:1px solid var(--card-border);
+    border-radius:14px;
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin-top:20px;
+  }
+
+  .links > .section-box:first-child{
     margin-top:0;
   }
 
@@ -145,15 +158,15 @@
 <div class="bg-noise" aria-hidden="true"></div>
 
 <div class="page">
-  <img class="avatar" src="https://upload.wikimedia.org/wikipedia/commons/3/3c/SI_Illustration_Base_Units_and_Constants_Colour_Full.svg?utm_source=id.wikibooks.org&utm_campaign=index&utm_content=original">
-  <h1>LABORATORIUM KALIBRASI SARANA PKT</h1>
+  <img class="avatar" src="https://ugc.production.linktr.ee/8c3b8166-f004-4fcc-9ce4-5a5f3255db1c_SI-Illustration-Base-Units-and-Constants-Colour-Full.png?io=true&amp;size=avatar-v3_0" alt="labkalsar2024">
+  <h1>LAB KALIBRASI SARANA/h1>
   <p class="desc">DASHBOARD LABORATORIUM KALIBRASI SARANA PKT</p>
 
   <nav class="links" id="links">
     <!-- Links injected below -->
   </nav>
 
-  <footer>LABORATORIUM KALIBRASI SARANA PKT</footer>
+  <footer>labkalsar2024</footer>
 </div>
 
 <script>
@@ -205,14 +218,21 @@ const links = [
 ];
 
 const container = document.getElementById("links");
-let lastHeading = undefined; // undefined so the first real heading always renders
+let currentBox = container; // ungrouped links go straight into the container
+let lastHeading = undefined;
 links.forEach(link => {
   if (link.heading !== lastHeading) {
     if (link.heading !== null) {
+      const box = document.createElement("div");
+      box.className = "section-box";
       const h = document.createElement("h3");
       h.className = "section-heading";
       h.textContent = link.heading;
-      container.appendChild(h);
+      box.appendChild(h);
+      container.appendChild(box);
+      currentBox = box;
+    } else {
+      currentBox = container;
     }
     lastHeading = link.heading;
   }
@@ -222,7 +242,7 @@ links.forEach(link => {
   a.target = "_blank";
   a.rel = "noopener noreferrer";
   a.textContent = link.title;
-  container.appendChild(a);
+  currentBox.appendChild(a);
 });
 </script>
 
